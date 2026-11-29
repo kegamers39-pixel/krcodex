@@ -6,25 +6,37 @@
 :root{--gold:#d4af37;--g2:#f5e3a1;--line:#2a2416;--text:#f2efe6;--muted:#9a937f}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(120% 70% at 50% 0%,#241b08,#07070a 62%);color:var(--text);font-family:system-ui,sans-serif;height:100dvh}
-.scr{position:absolute;inset:0;display:none;flex-direction:column}
+body{background:radial-gradient(120% 70% at 50% 0%,#2a1f08,#07070a 62%);color:var(--text);font-family:system-ui,sans-serif;height:100dvh}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;z-index:1}
 .scr.on{display:flex}
 #intro{align-items:center;justify-content:center;padding:24px;text-align:center}
-.t3d{display:inline-block;font-family:Georgia,serif;font-weight:800;color:var(--g2);text-shadow:0 1px 0 #d4af37,0 2px 0 #c19b2c,0 3px 0 #a98424,0 4px 0 #8c6d1d,0 5px 0 #705616,0 10px 12px rgba(0,0,0,.65),0 0 28px rgba(212,175,55,.35);transform:perspective(500px) rotateX(16deg)}
+.t3d{display:inline-block;font-family:Georgia,serif;font-weight:800;color:var(--g2);text-shadow:0 1px 0 #d4af37,0 2px 0 #c19b2c,0 3px 0 #a98424,0 4px 0 #8c6d1d,0 5px 0 #705616,0 10px 12px rgba(0,0,0,.65),0 0 28px rgba(212,175,55,.4);transform:perspective(500px) rotateX(16deg)}
 .big{font-size:56px;animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:perspective(500px) rotateX(16deg) rotateY(-12deg)}50%{transform:perspective(500px) rotateX(16deg) rotateY(12deg)}}
-.hint{color:var(--muted);font-size:14px;margin:18px 0 22px}
+.hint{color:var(--muted);font-size:14px;margin:18px 0 22px;line-height:1.6}
 .field{width:100%;max-width:320px;background:#0c0c10;border:1px solid var(--line);color:var(--text);border-radius:16px;padding:15px 18px;font-size:17px;text-align:center;outline:none}
 .field:focus{border-color:var(--gold);box-shadow:0 0 18px rgba(212,175,55,.35)}
 .gold{margin-top:18px;border:0;border-radius:16px;padding:15px 42px;font-size:16px;font-weight:700;color:#1a1405;background:linear-gradient(135deg,#f5e3a1,#d4af37 55%,#8a6d1a);box-shadow:0 6px 0 #6b5313,0 12px 24px rgba(0,0,0,.5)}
 .gold:active{transform:translateY(5px);box-shadow:0 1px 0 #6b5313}
-header{display:flex;align-items:center;gap:20px;padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(16,16,21,.85)}
-.dp{position:relative;width:76px;height:76px;margin:6px;flex:none}
-.dp::before{content:"";position:absolute;inset:-6px;border:1.5px solid var(--gold);border-radius:50%;opacity:.85}
-.dp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 18px rgba(212,175,55,.3)}
-.hi{flex:1;min-width:0}.hi small{color:var(--muted);font-size:12px;display:block;margin-bottom:6px}
-.nm{font-size:26px;word-break:break-word}
-.rp{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#14110a;font-size:16px;flex:none}
+header{display:flex;align-items:center;gap:22px;padding:18px 20px;padding-top:calc(18px + env(safe-area-inset-top))}
+.dp{position:relative;width:96px;height:96px;margin:7px;flex:none;animation:pl2 3s ease-in-out infinite alternate}
+@keyframes pl2{from{filter:drop-shadow(0 0 4px rgba(212,175,55,.3))}to{filter:drop-shadow(0 0 16px rgba(212,175,55,.8))}}
+.dp::before{content:"";position:absolute;inset:-7px;border:1.5px solid var(--gold);border-radius:50%}
+.dp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.hi small{color:var(--muted);font-size:12px;display:block;margin-bottom:8px;letter-spacing:2px}
+.nm{font-size:28px;word-break:break-word}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px}
+.emb{width:min(58vw,250px);height:min(58vw,250px);border-radius:24%;animation:turn 8s ease-in-out infinite;box-shadow:0 0 50px rgba(212,175,55,.35)}
+@keyframes turn{0%,100%{transform:perspective(700px) rotateY(-26deg) rotateX(6deg)}50%{transform:perspective(700px) rotateY(26deg) rotateX(-4deg)}}
+.tag{margin-top:34px;font-family:Georgia,serif;font-size:19px;color:var(--g2);letter-spacing:2px}
+.side{position:fixed;right:0;top:55%;width:50px;height:68px;border:0;border-radius:22px 0 0 22px;font-size:23px;z-index:10;background:linear-gradient(135deg,#f5e3a1,#d4af37 60%,#8a6d1a);box-shadow:-4px 4px 0 #6b5313,-8px 10px 22px rgba(0,0,0,.6)}
+#panel{position:fixed;inset:0;display:flex;flex-direction:column;z-index:20;background:linear-gradient(180deg,#17120a,#07070a);transform-origin:right center;transform:perspective(900px) translateX(105%) rotateY(-35deg);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#panel.open{transform:perspective(900px) translateX(0) rotateY(0)}
+.phead{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(16,16,21,.9)}
+.phead img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+.phead b{flex:1;font-family:Georgia,serif;font-size:19px;color:var(--g2);letter-spacing:1px}
+.x{width:38px;height:38px;border:0;border-radius:50%;background:#1d1a12;color:var(--g2);font-size:16px}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .msg{max-width:84%;padding:12px 15px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 6px 14px rgba(0,0,0,.5)}
 .bot{align-self:flex-start;background:#15131a;border:1px solid var(--line);border-bottom-left-radius:6px}
@@ -36,10 +48,13 @@ header{display:flex;align-items:center;gap:20px;padding:16px 18px;padding-top:ca
 .bar input:focus{border-color:var(--gold)}
 .send{width:48px;height:48px;border:0;border-radius:50%;flex:none;font-size:20px;color:#1a1405;background:linear-gradient(135deg,#f5e3a1,#d4af37);box-shadow:0 4px 0 #6b5313}
 .rocket{position:fixed;left:0;top:0;font-size:28px;z-index:99;pointer-events:none;filter:drop-shadow(0 0 10px #f5a623)}
-#film{background:#07070a;z-index:30;transition:opacity .6s}
-#sv{width:100%;height:100%}
-#cap{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;color:var(--g2);font-size:16px}
+#film{position:absolute;inset:0;display:none;z-index:5;background:radial-gradient(100% 60% at 50% 0%,#241b08,#07070a 70%);transition:opacity .6s}
+#film.on{display:block}
+#sv{width:100%;height:100%;display:block}
+#cap{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--g2);font-size:16px;letter-spacing:1px}
 #skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;border:1px solid var(--line);background:#14110a;color:var(--g2);border-radius:14px;padding:8px 14px;font-size:13px}
+.pulse{animation:pl 1.6s ease-in-out infinite alternate}
+@keyframes pl{from{opacity:.5}to{opacity:1}}
 #bot{transform:translate(-90px,0);transition:transform 2.8s linear}
 #man{transition:transform 1.4s ease-in-out}
 #arm{transform-box:fill-box;transform-origin:left center;transform:rotate(75deg);transition:transform .9s}
@@ -49,11 +64,13 @@ header{display:flex;align-items:center;gap:20px;padding:16px 18px;padding-top:ca
 .pg{opacity:0;transform-box:fill-box;transform-origin:center}
 .think .pg{opacity:1;animation:flip .6s ease-in-out infinite alternate}
 .think .pg:nth-child(2){animation-delay:.2s}.think .pg:nth-child(3){animation-delay:.4s}
+.think #brain{filter:drop-shadow(0 0 8px #f5e3a1)}
 @keyframes flip{to{transform:scaleX(-1)}}
 #scr{opacity:0;transition:opacity .8s}.lit #scr{opacity:1}
 #sc{fill:#0b0b10;transition:fill .8s}.lit #sc{fill:#2a1f08}
 </style></head>
 <body>
+<canvas id="fx"></canvas>
 
 <div class="scr" id="intro">
  <div class="t3d big">krcodex</div>
@@ -62,43 +79,70 @@ header{display:flex;align-items:center;gap:20px;padding:16px 18px;padding-top:ca
  <button class="gold" id="start">आगे बढ़ो</button>
 </div>
 
-<div class="scr" id="film">
- <svg id="sv" viewBox="0 0 360 560">
-  <path d="M0 500H360" stroke="#3a3118" stroke-width="2"/>
-  <g transform="translate(170,0)"><g id="man">
-   <rect x="-14" y="440" width="11" height="60" rx="4" fill="#b99f55"/><rect x="3" y="440" width="11" height="60" rx="4" fill="#b99f55"/>
-   <rect x="-30" y="380" width="9" height="52" rx="4" fill="#cdb56a"/><rect x="21" y="380" width="9" height="52" rx="4" fill="#cdb56a"/>
-   <rect x="-22" y="372" width="44" height="72" rx="14" fill="#cdb56a"/>
-   <path d="M-28 346A28 28 0 0 0 28 346Z" fill="#f0e0b0"/>
-   <circle cx="-9" cy="356" r="2.5" fill="#222"/><circle cx="9" cy="356" r="2.5" fill="#222"/>
-   <ellipse cx="0" cy="338" rx="19" ry="12" fill="#e58fa9"/>
-   <path id="lid" d="M-28 346A28 28 0 0 1 28 346Z" fill="#f0e0b0"/>
-   <g fill="#f5e3a1"><rect class="pg" x="-24" y="262" width="14" height="18" rx="2"/><rect class="pg" x="-7" y="262" width="14" height="18" rx="2"/><rect class="pg" x="10" y="262" width="14" height="18" rx="2"/></g>
-  </g></g>
-  <rect x="246" y="486" width="104" height="9" rx="3" fill="#8a6d1a"/>
-  <rect id="sc" x="258" y="404" width="80" height="84" rx="6" stroke="#d4af37" stroke-width="2"/>
-  <image id="scr" x="266" y="412" width="64" height="64"/>
-  <g transform="translate(0,0)"><g id="bot">
-   <rect x="-16" y="478" width="10" height="22" fill="#555"/><rect x="6" y="478" width="10" height="22" fill="#555"/>
-   <rect x="-22" y="400" width="44" height="80" rx="8" fill="#23232d" stroke="#d4af37" stroke-width="2"/>
-   <rect x="-18" y="356" width="36" height="36" rx="9" fill="#23232d" stroke="#d4af37" stroke-width="2"/>
-   <circle cx="-7" cy="372" r="4.5" fill="#f5e3a1"/><circle cx="7" cy="372" r="4.5" fill="#f5e3a1"/>
-   <path d="M0 356V343" stroke="#d4af37" stroke-width="2"/><circle cx="0" cy="340" r="4" fill="#f5e3a1"/>
-   <rect id="arm" x="20" y="410" width="60" height="9" rx="4.5" fill="#d4af37"/>
-  </g></g>
- </svg>
- <div id="cap"></div>
- <button id="skip">छोड़ो ⏭</button>
-</div>
-
-<div class="scr" id="app">
+<div class="scr" id="home">
  <header>
   <div class="dp" id="av"><img id="dp" alt=""></div>
   <div class="hi"><small>स्वागत है</small><div class="t3d nm" id="nm"></div></div>
-  <button class="rp" id="rp">🎬</button>
  </header>
+ <div class="stage">
+  <img class="emb" id="emb" alt="">
+  <div class="tag">आपका कोडिंग साथी</div>
+  <p class="hint" style="text-align:center">DP बदलने के लिए फोटो पर दबाओ।<br>चैट के लिए दाईं तरफ़ का बटन दबाओ।</p>
+ </div>
+ <button class="side" id="open">💬</button>
+</div>
+
+<div id="panel">
+ <div class="phead"><img id="dp2" alt=""><b>krcodex</b><button class="x" id="rp">🎬</button><button class="x" id="close">✕</button></div>
  <div id="chat"></div>
  <div class="bar"><input type="text" id="inp" placeholder="अपना सवाल लिखो..."><button class="send" id="go">➤</button></div>
+ <div id="film">
+  <svg id="sv" viewBox="0 0 360 560">
+   <defs>
+    <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5a6c"/><stop offset="1" stop-color="#1c1c26"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1a"/></linearGradient>
+    <linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a5c"/><stop offset="1" stop-color="#23232e"/></linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e3a1" stop-opacity=".25"/><stop offset="1" stop-color="#f5e3a1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2309"/><stop offset="1" stop-color="#07070a"/></linearGradient>
+    <filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <polygon points="140,0 200,0 310,500 30,500" fill="url(#cone)"/>
+   <rect y="500" width="360" height="60" fill="url(#fl)"/>
+   <path d="M0 500H360" stroke="#d4af37" stroke-opacity=".55" stroke-width="1.5"/>
+
+   <path d="M240 496H356L348 487H248Z" fill="url(#gd)"/>
+   <rect x="254" y="400" width="88" height="90" rx="7" fill="#15151c" stroke="url(#gd)" stroke-width="2"/>
+   <rect id="sc" x="258" y="404" width="80" height="84" rx="4"/>
+   <image id="scr" x="266" y="412" width="64" height="64"/>
+
+   <g transform="translate(170,0)"><g id="man">
+    <rect x="-14" y="440" width="11" height="60" rx="4" fill="url(#su)"/><rect x="3" y="440" width="11" height="60" rx="4" fill="url(#su)"/>
+    <rect x="-31" y="380" width="9" height="54" rx="4" fill="url(#su)"/><rect x="22" y="380" width="9" height="54" rx="4" fill="url(#su)"/>
+    <rect x="-22" y="372" width="44" height="72" rx="14" fill="url(#su)" stroke="#d4af37" stroke-width="1.2"/>
+    <path d="M-6 374L0 392L6 374Z" fill="url(#gd)"/>
+    <path d="M-28 346A28 28 0 0 0 28 346Z" fill="#f0e0b0"/>
+    <circle cx="-9" cy="356" r="2.5" fill="#222"/><circle cx="9" cy="356" r="2.5" fill="#222"/>
+    <ellipse id="brain" cx="0" cy="338" rx="19" ry="12" fill="#e58fa9"/>
+    <path id="lid" d="M-28 346A28 28 0 0 1 28 346Z" fill="#f0e0b0"/>
+    <g fill="url(#gd)"><rect class="pg" x="-26" y="260" width="16" height="20" rx="2"/><rect class="pg" x="-8" y="260" width="16" height="20" rx="2"/><rect class="pg" x="10" y="260" width="16" height="20" rx="2"/></g>
+   </g></g>
+
+   <g id="bot">
+    <rect x="-17" y="480" width="12" height="20" rx="3" fill="url(#mt)" stroke="#d4af37"/><rect x="5" y="480" width="12" height="20" rx="3" fill="url(#mt)" stroke="#d4af37"/>
+    <rect x="-34" y="410" width="12" height="46" rx="6" fill="url(#mt)" stroke="#d4af37"/>
+    <rect x="-24" y="402" width="48" height="82" rx="10" fill="url(#mt)" stroke="url(#gd)" stroke-width="2"/>
+    <circle cx="0" cy="430" r="9" fill="#f5e3a1" filter="url(#gl)" class="pulse"/>
+    <path d="M-14 456H14M-14 464H14" stroke="#d4af37" stroke-opacity=".6"/>
+    <rect x="-19" y="356" width="38" height="38" rx="10" fill="url(#mt)" stroke="url(#gd)" stroke-width="2"/>
+    <rect x="-14" y="365" width="28" height="14" rx="7" fill="#07070a"/>
+    <circle cx="-6" cy="372" r="4" fill="#ffe9a0" filter="url(#gl)" class="pulse"/><circle cx="6" cy="372" r="4" fill="#ffe9a0" filter="url(#gl)" class="pulse"/>
+    <path d="M0 356V344" stroke="#d4af37" stroke-width="2"/><circle cx="0" cy="341" r="4" fill="#f5e3a1" filter="url(#gl)"/>
+    <rect id="arm" x="22" y="410" width="60" height="9" rx="4.5" fill="url(#gd)"/>
+   </g>
+  </svg>
+  <div id="cap"></div>
+  <button id="skip">छोड़ो ⏭</button>
+ </div>
 </div>
 
 <input type="file" id="file" accept="image/*" hidden>
@@ -108,20 +152,30 @@ var $=function(i){return document.getElementById(i)};
 var SV='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><radialGradient id="b" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#2e2209"/><stop offset="1" stop-color="#07070a"/></radialGradient><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="300" y1="260" x2="730" y2="760"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1a"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#b)"/><circle cx="512" cy="512" r="330" fill="#d4af37" fill-opacity=".08"/><circle cx="512" cy="512" r="330" fill="none" stroke="url(#g)" stroke-width="14"/><g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round"><path d="M450 380V644M450 520L600 380M520 456L612 644" stroke-width="46"/><path d="M350 455L300 512L350 569M674 455L724 512L674 569" stroke-width="18"/></g><path d="M690 300Q690 330 720 330Q690 330 690 360Q690 330 660 330Q690 330 690 300Z" fill="#fff6d0"/></svg>';
 var LOGO='data:image/svg+xml;utf8,'+encodeURIComponent(SV);
 var name=null,dpSrc=null,greeted=false,playing=false,timers=[];
+function clean(v){v=(v||'').trim();var l=v.toLowerCase();return(!v||l==='null'||l==='undefined')?'kr':v}
 try{name=localStorage.getItem('kr_name');dpSrc=localStorage.getItem('kr_dp')}catch(e){}
-$('scr').setAttribute('href',LOGO);
-$('dp').src=dpSrc||LOGO;
-function show(id){['intro','film','app'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
+$('scr').setAttribute('href',LOGO);$('emb').src=LOGO;
+function setDp(s){$('dp').src=s;$('dp2').src=s}
+setDp(dpSrc||LOGO);
+
+var cv=$('fx'),cx=cv.getContext('2d'),P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}
+rs();addEventListener('resize',rs);
+for(var i=0;i<55;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.0006+.0002,a:Math.random()*.6+.2});
+(function L(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(function(p){p.y-=p.s;if(p.y<0){p.y=1;p.x=Math.random()}cx.globalAlpha=p.a;cx.fillStyle='#f5e3a1';cx.beginPath();cx.arc(p.x*cv.width,p.y*cv.height,p.r,0,6.3);cx.fill()});requestAnimationFrame(L)})();
+
+function show(id){['intro','home'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
 function add(t,w){var d=document.createElement('div');d.className='msg '+w;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;return d}
 function T(f,ms){timers.push(setTimeout(f,ms))}
 function enter(){
- $('nm').textContent=name;show('app');
+ name=clean(name);$('nm').textContent=name;show('home');
  if(!greeted){greeted=true;add('नमस्ते '+name+'! मैं krcodex हूँ, तुम्हारा कोडिंग साथी।','bot')}
 }
+function hideFilm(){var f=$('film');f.classList.remove('on');f.style.opacity=1}
+function stopFilm(){playing=false;timers.forEach(clearTimeout);timers=[];hideFilm()}
 function finish(){
- if(!playing)return;playing=false;timers.forEach(clearTimeout);
- try{localStorage.setItem('kr_film','1')}catch(e){}
- $('film').style.opacity=0;setTimeout(enter,600);
+ if(!playing)return;playing=false;timers.forEach(clearTimeout);timers=[];
+ $('film').style.opacity=0;setTimeout(hideFilm,600);
 }
 function zoom(){
  var s=$('sv'),a=[0,0,360,560],b=[258,404,80,84],t0=performance.now(),D=1500;
@@ -133,10 +187,10 @@ function zoom(){
  })(t0);
 }
 function play(){
- playing=true;show('film');
- timers.forEach(clearTimeout);timers=[];
+ timers.forEach(clearTimeout);timers=[];playing=true;
  var f=$('film'),s=$('sv'),b=$('bot'),m=$('man'),c=$('cap');
- f.style.opacity=1;s.setAttribute('viewBox','0 0 360 560');s.setAttribute('class','');
+ f.classList.add('on');f.style.opacity=1;
+ s.setAttribute('viewBox','0 0 360 560');s.setAttribute('class','');
  b.style.transition='none';m.style.transition='none';
  b.style.transform='translate(-90px,0)';m.style.transform='translate(0,0)';
  void s.getBoundingClientRect();
@@ -146,21 +200,22 @@ function play(){
  T(function(){c.textContent='रोबोट दिमाग खोल रहा है…';s.classList.add('armup')},3000);
  T(function(){s.classList.add('open')},4000);
  T(function(){c.textContent='ज्ञान के पन्ने घूम रहे हैं…';s.classList.add('think')},5000);
- T(function(){s.classList.remove('think');s.classList.remove('open');s.classList.remove('armup')},8200);
- T(function(){c.textContent='अब ऐप खुल रहा है…';m.style.transform='translate(56px,0)'},8800);
- T(function(){s.classList.add('lit')},10400);
- T(zoom,11400);
+ T(function(){s.classList.remove('think');s.classList.remove('open');s.classList.remove('armup')},7800);
+ T(function(){c.textContent='अब चैट खुल रही है…';m.style.transform='translate(56px,0)'},8200);
+ T(function(){s.classList.add('lit')},9700);
+ T(zoom,10400);
 }
 $('skip').onclick=finish;
 $('rp').onclick=play;
+$('open').onclick=function(){$('panel').classList.add('open');setTimeout(play,450)};
+$('close').onclick=function(){stopFilm();$('panel').classList.remove('open')};
 $('start').onclick=function(){
- var v=$('nameIn').value.trim();if(!v)return;
- name=v;try{localStorage.setItem('kr_name',v)}catch(e){}
- var seen=null;try{seen=localStorage.getItem('kr_film')}catch(e){}
- if(seen)enter();else play();
+ name=clean($('nameIn').value);
+ try{localStorage.setItem('kr_name',name)}catch(e){}
+ enter();
 };
 $('nameIn').onkeydown=function(e){if(e.key==='Enter')$('start').click()};
-if(name)enter();else show('intro');
+if(name!==null&&name!==undefined)enter();else show('intro');
 
 $('av').onclick=function(){$('file').click()};
 $('file').onchange=function(){
@@ -174,7 +229,7 @@ $('file').onchange=function(){
    x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);
    var d=c.toDataURL('image/jpeg',0.85);
    try{localStorage.setItem('kr_dp',d)}catch(e){}
-   $('dp').src=d;
+   setDp(d);
   };
   im.src=r.result;
  };
